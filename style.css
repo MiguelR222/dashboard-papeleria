@@ -1,0 +1,8 @@
+/* Extra styles if needed */
+.low-stock {
+  background-color: #fecaca; /* rojo claro */
+}
+.critical-stock {
+  background-color: #f87171; /* rojo fuerte */
+  font-weight: bold;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Papelería Lupita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+  <div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-6 text-center">📊 Dashboard de Papelería Lupita</h1>
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap gap-4 justify-center mb-6">
+      <select id="monthFilter" class="p-2 border rounded">
+        <option value="all">Todos los meses</option>
+        <option value="7">Julio</option>
+        <option value="8">Agosto</option>
+        <option value="9">Septiembre</option>
+      </select>
+
+      <select id="employeeFilter" class="p-2 border rounded">
+        <option value="all">Todos los vendedores</option>
+        <option value="Maria">María</option>
+        <option value="Carlos">Carlos</option>
+      </select>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Tendencia de Ventas</h2>
+        <canvas id="salesTrend"></canvas>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Rendimiento por Categoría</h2>
+        <canvas id="categoryPerformance"></canvas>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Márgenes de Ganancia</h2>
+        <canvas id="profitMargins"></canvas>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Rendimiento de Empleados</h2>
+        <canvas id="employeePerformance"></canvas>
+      </div>
+    </div>
+
+    <!-- Tabla de inventario -->
+    <div class="bg-white shadow-md rounded-lg p-4 mt-6">
+      <h2 class="text-xl font-semibold mb-2">Alertas de Inventario</h2>
+      <h3><span>Debajo de 10 </span><span class="inline-block w-4 h-4 ml-2 low-stock rounded"></span> <span>Debajo del
+          mínimo </span><span class="inline-block w-4 h-4 ml-2 critical-stock rounded"></span></h3>
+      <table class="table-auto w-full border-collapse">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="p-2 border">Producto</th>
+            <th class="p-2 border">Categoría</th>
+            <th class="p-2 border">Stock Actual</th>
+            <th class="p-2 border">Stock Mínimo</th>
+            <th class="p-2 border">Proveedor</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
